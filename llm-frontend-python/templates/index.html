@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPilot AI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>CareerPilot AI</h1>
+            <p class="subtitle">Upload your resume and get job matches, skill gaps, and a study plan</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="form-card">
+                    <div class="form-field">
+                        <label for="resumeFile">Resume file (.txt)</label>
+                        <input id="resumeFile" type="file" accept=".txt,text/plain" />
+                        <div class="help-text">Only plain text resumes are supported for now.</div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="targetRoles">Target roles (optional)</label>
+                        <input id="targetRoles" type="text" placeholder="e.g. Data Analyst, Backend Engineer" />
+                        <div class="help-text">Comma-separated. Helps job matching.</div>
+                    </div>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="runBtn" disabled>Run CareerPilot</button>
+                    <button class="btn btn-outline" id="clearAllBtn">Clear</button>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <button class="btn btn-text" id="clearResultsBtn" style="display: none;">Clear Results</button>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <span class="empty-icon">&#128196;</span>
+                    <p>No results yet. Upload a resume and click Run CareerPilot.</p>
+                </div>
+
+                <div class="results-list" id="resultsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
